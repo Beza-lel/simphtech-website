@@ -338,8 +338,8 @@ export const caseStudies: CaseStudy[] = [
     country: "Nigeria",
     metrics: [
       { label: "Brand to launch", value: "6", suffix: " weeks" },
-      { label: "Social media", value: "New followings" },
-      { label: "Collaborations", value: "New partnerships" },
+      { label: "Social media", value: "Growth" },
+      { label: "Partnerships", value: "New" },
     ],
     challenge:
       "Illmi Children's Foundation had an outdated logo and identity that no longer reflected who they were or where they were headed. They needed a complete rebrand - something way better and timeless - that could communicate warmth, trust, and purpose while attracting donors, partners, and community support.",
