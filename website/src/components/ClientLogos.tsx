@@ -44,7 +44,7 @@ function LogoSet({ offset }: { offset: number }) {
 
 export function ClientLogos() {
   return (
-    <section className="py-12 border-y border-border overflow-hidden">
+    <section className="py-6 border-y border-border overflow-hidden">
       <div className="relative">
         <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10" />
         <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10" />
