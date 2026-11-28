@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -40,15 +39,12 @@ export function StaggerChildren({
   staggerDelay = 0.1,
   initialDelay = 0,
 }: StaggerChildrenProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { margin: "-100px" });
-
   return (
     <motion.div
-      ref={ref}
       variants={container}
-      initial={false}
-      animate={isInView ? "visible" : "hidden"}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px" }}
       custom={{ stagger: staggerDelay, initial: initialDelay }}
       className={className}
     >

@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -18,21 +17,15 @@ export function RevealText({
   delay = 0,
   as = "div",
 }: RevealTextProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { margin: "-100px" });
-
   const Tag = motion.create(as);
 
   return (
-    <div ref={ref} className="overflow-hidden">
+    <div className="overflow-hidden">
       <Tag
-        initial={false}
-        animate={isInView ? { y: 0 } : { y: "110%" }}
-        transition={{
-          duration: 0.9,
-          delay: isInView ? delay : 0,
-          ease,
-        }}
+        initial={{ y: "110%" }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 0.9, delay, ease }}
         className={className}
       >
         {children}

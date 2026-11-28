@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -54,19 +53,14 @@ const services = [
 ];
 
 export function ServicesMotion() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { margin: "-100px" });
-
   return (
     <section className="bg-surface">
-      <div
-        ref={ref}
-        className="mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-20 sm:pt-28 pb-16"
-      >
+      <div className="mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-20 sm:pt-28 pb-16">
         <div className="overflow-hidden">
           <motion.h2
-            initial={false}
-            animate={isInView ? { y: 0 } : { y: "110%" }}
+            initial={{ y: "110%" }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.9, ease }}
             className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-4"
           >
@@ -75,9 +69,10 @@ export function ServicesMotion() {
         </div>
 
         <motion.p
-          initial={false}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.7, delay: isInView ? 0.15 : 0, ease }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, delay: 0.15, ease }}
           className="text-muted text-lg max-w-[600px] mx-auto mb-14"
         >
           From the first brand workshop to your site going live, we handle it end to end.
@@ -87,17 +82,10 @@ export function ServicesMotion() {
           {services.map((s, i) => (
             <motion.div
               key={s.title}
-              initial={false}
-              animate={
-                isInView
-                  ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 48, scale: 0.92 }
-              }
-              transition={{
-                duration: 0.7,
-                delay: isInView ? 0.25 + i * 0.1 : 0,
-                ease,
-              }}
+              initial={{ opacity: 0, y: 48, scale: 0.92 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7, delay: 0.25 + i * 0.1, ease }}
             >
               <div className="text-accent-text mb-3">{s.icon}</div>
               <h3 className="font-semibold text-lg mb-1.5">{s.title}</h3>
@@ -107,9 +95,10 @@ export function ServicesMotion() {
         </div>
 
         <motion.div
-          initial={false}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6, delay: isInView ? 0.7 : 0, ease }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.7, ease }}
           className="mt-12"
         >
           <Link

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { HeroRotatingText } from "@/components/HeroRotatingText";
 import { AuroraBackground } from "@/components/AuroraBackground";
@@ -12,12 +12,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 function LineReveal({
   children,
-  isInView,
   delay,
   className = "",
 }: {
   children: React.ReactNode;
-  isInView: boolean;
   delay: number;
   className?: string;
 }) {
@@ -25,9 +23,10 @@ function LineReveal({
     <span className="block overflow-hidden">
       <motion.span
         className={`block ${className}`}
-        initial={false}
-        animate={isInView ? { y: 0 } : { y: "120%" }}
-        transition={{ duration: 1, delay: isInView ? delay : 0, ease }}
+        initial={{ y: "120%" }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ duration: 1, delay, ease }}
       >
         {children}
       </motion.span>
@@ -37,8 +36,6 @@ function LineReveal({
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(contentRef, { margin: "-100px" });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -50,18 +47,19 @@ export function HeroSection() {
   return (
     <section ref={sectionRef} className="relative overflow-hidden">
       <AuroraBackground />
-      <div ref={contentRef} className="relative z-10 mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-28 sm:pt-36 lg:pt-44">
+      <div className="relative z-10 mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-28 sm:pt-36 lg:pt-44">
         <h1 className="text-[clamp(2.75rem,7vw,5rem)] font-bold tracking-[-0.025em] leading-[1.08] mb-4">
-          <LineReveal isInView={isInView} delay={0.1}>We build brands that</LineReveal>
+          <LineReveal delay={0.1}>We build brands that</LineReveal>
           <span className="block">
             <HeroRotatingText />
           </span>
         </h1>
 
         <motion.p
-          initial={false}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: isInView ? 0.5 : 0, ease }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, delay: 0.5, ease }}
           className="text-lg sm:text-xl text-muted max-w-[600px] mx-auto mb-8"
         >
           Strategic design, creative direction, and digital solutions
@@ -69,9 +67,10 @@ export function HeroSection() {
         </motion.p>
 
         <motion.div
-          initial={false}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.8, delay: isInView ? 0.7 : 0, ease }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, delay: 0.7, ease }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6"
         >
           <MagneticButton>

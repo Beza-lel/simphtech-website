@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -18,9 +17,6 @@ export function TextRevealByLine({
   lineClassName = "",
   delay = 0,
 }: TextRevealByLineProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { margin: "-100px" });
-
   const words = text.split(" ");
   const lines: string[] = [];
   let currentLine = "";
@@ -36,21 +32,14 @@ export function TextRevealByLine({
   if (currentLine.trim()) lines.push(currentLine.trim());
 
   return (
-    <div ref={ref} className={className}>
+    <div className={className}>
       {lines.map((line, i) => (
         <div key={i} className="overflow-hidden">
           <motion.div
-            initial={false}
-            animate={
-              isInView
-                ? { y: 0, opacity: 1 }
-                : { y: "110%", opacity: 0 }
-            }
-            transition={{
-              duration: 0.8,
-              delay: isInView ? delay + i * 0.12 : 0,
-              ease,
-            }}
+            initial={{ y: "110%", opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, delay: delay + i * 0.12, ease }}
             className={lineClassName}
           >
             {line}

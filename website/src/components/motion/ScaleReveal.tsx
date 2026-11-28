@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -11,28 +10,13 @@ interface ScaleRevealProps {
   delay?: number;
 }
 
-export function ScaleReveal({
-  children,
-  className = "",
-  delay = 0,
-}: ScaleRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { margin: "-100px" });
-
+export function ScaleReveal({ children, className = "", delay = 0 }: ScaleRevealProps) {
   return (
     <motion.div
-      ref={ref}
-      initial={false}
-      animate={
-        isInView
-          ? { opacity: 1, scale: 1, y: 0 }
-          : { opacity: 0, scale: 0.82, y: 80 }
-      }
-      transition={{
-        duration: 1,
-        delay: isInView ? delay : 0,
-        ease,
-      }}
+      initial={{ opacity: 0, scale: 0.82, y: 80 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 1, delay, ease }}
       className={className}
     >
       {children}

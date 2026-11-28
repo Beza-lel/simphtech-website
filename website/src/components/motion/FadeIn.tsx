@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
 
@@ -32,26 +31,15 @@ export function FadeIn({
   direction = "up",
   distance = 60,
 }: FadeInProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { margin: "-100px" });
-
   const base = directionOffset[direction];
   const ratio = distance / 60;
 
   return (
     <motion.div
-      ref={ref}
-      initial={false}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0, y: 0 }
-          : { opacity: 0, x: base.x * ratio, y: base.y * ratio }
-      }
-      transition={{
-        duration,
-        delay: isInView ? delay : 0,
-        ease,
-      }}
+      initial={{ opacity: 0, x: base.x * ratio, y: base.y * ratio }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration, delay, ease }}
       className={className}
     >
       {children}

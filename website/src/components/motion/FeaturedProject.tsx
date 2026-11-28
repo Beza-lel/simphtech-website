@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { TiltCard } from "@/components/TiltCard";
 
@@ -10,8 +10,6 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export function FeaturedProject() {
   const sectionRef = useRef<HTMLElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const isTextInView = useInView(textRef, { margin: "-100px" });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -24,11 +22,12 @@ export function FeaturedProject() {
 
   return (
     <motion.section ref={sectionRef} className="bg-surface">
-      <div ref={textRef} className="mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-20 sm:pt-28 pb-6">
+      <div className="mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-20 sm:pt-28 pb-6">
         <motion.p
-          initial={false}
-          animate={isTextInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.7, delay: isTextInView ? 0 : 0, ease }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, ease }}
           className="text-accent-text text-sm font-medium mb-3"
         >
           Illmi Children&apos;s Foundation
@@ -36,9 +35,10 @@ export function FeaturedProject() {
 
         <div className="overflow-hidden">
           <motion.h2
-            initial={false}
-            animate={isTextInView ? { y: 0 } : { y: "110%" }}
-            transition={{ duration: 0.9, delay: isTextInView ? 0.1 : 0, ease }}
+            initial={{ y: "110%" }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.9, delay: 0.1, ease }}
             className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-3"
           >
             A compassionate brand for a foundation changing young lives.
@@ -46,18 +46,20 @@ export function FeaturedProject() {
         </div>
 
         <motion.p
-          initial={false}
-          animate={isTextInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.7, delay: isTextInView ? 0.3 : 0, ease }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.7, delay: 0.3, ease }}
           className="text-muted text-lg mb-5"
         >
           Educate a child. Transform a nation.
         </motion.p>
 
         <motion.div
-          initial={false}
-          animate={isTextInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.6, delay: isTextInView ? 0.4 : 0, ease }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6, delay: 0.4, ease }}
           className="flex items-center justify-center gap-5"
         >
           <Link

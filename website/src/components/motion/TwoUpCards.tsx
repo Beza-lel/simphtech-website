@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import { TiltCard } from "@/components/TiltCard";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -17,25 +16,14 @@ function CardReveal({
   direction: "left" | "right";
   delay?: number;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { margin: "-120px" });
-
   const xOffset = direction === "left" ? -80 : 80;
 
   return (
     <motion.div
-      ref={ref}
-      initial={false}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0, rotateY: 0 }
-          : { opacity: 0, x: xOffset, rotateY: direction === "left" ? 6 : -6 }
-      }
-      transition={{
-        duration: 1,
-        delay: isInView ? delay : 0,
-        ease,
-      }}
+      initial={{ opacity: 0, x: xOffset, rotateY: direction === "left" ? 6 : -6 }}
+      whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
+      viewport={{ once: true, margin: "-120px" }}
+      transition={{ duration: 1, delay, ease }}
       style={{ transformPerspective: 1200 }}
     >
       {children}
