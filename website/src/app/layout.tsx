@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <Header />
-        <main id="main" className="flex-1">
+        <main id="main" className="flex-1 overflow-x-hidden">
           {children}
         </main>
         <Footer />
