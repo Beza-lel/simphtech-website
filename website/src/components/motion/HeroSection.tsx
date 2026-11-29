@@ -20,17 +20,15 @@ function LineReveal({
   className?: string;
 }) {
   return (
-    <span className="block overflow-hidden">
-      <motion.span
-        className={`block ${className}`}
-        initial={{ y: "120%" }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 1, delay, ease }}
-      >
-        {children}
-      </motion.span>
-    </span>
+    <motion.span
+      className={`block ${className}`}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, delay, ease }}
+    >
+      {children}
+    </motion.span>
   );
 }
 

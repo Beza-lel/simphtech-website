@@ -24,17 +24,15 @@ export function CaseStudyHero({ client, headline, subheading }: CaseStudyHeroPro
           {client}
         </motion.p>
 
-        <div className="overflow-hidden">
-          <motion.h1
-            initial={{ y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.9, delay: 0.1, ease }}
-            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] leading-tight mb-4"
-          >
-            {headline}
-          </motion.h1>
-        </div>
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, delay: 0.1, ease }}
+          className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.025em] leading-tight mb-4"
+        >
+          {headline}
+        </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}

@@ -18,17 +18,15 @@ export function WorkHero() {
           Our Work
         </motion.p>
 
-        <div className="overflow-hidden">
-          <motion.h1
-            initial={{ y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.9, delay: 0.1, ease }}
-            className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-tight mb-4"
-          >
-            Brands built to perform
-          </motion.h1>
-        </div>
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, delay: 0.1, ease }}
+          className="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-tight mb-4"
+        >
+          Brands built to perform
+        </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}

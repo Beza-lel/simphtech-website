@@ -34,17 +34,16 @@ export function TextRevealByLine({
   return (
     <div className={className}>
       {lines.map((line, i) => (
-        <div key={i} className="overflow-hidden">
-          <motion.div
-            initial={{ y: "110%", opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, delay: delay + i * 0.12, ease }}
-            className={lineClassName}
-          >
-            {line}
-          </motion.div>
-        </div>
+        <motion.div
+          key={i}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, delay: delay + i * 0.12, ease }}
+          className={lineClassName}
+        >
+          {line}
+        </motion.div>
       ))}
     </div>
   );

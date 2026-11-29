@@ -33,17 +33,15 @@ export function FeaturedProject() {
           Illmi Children&apos;s Foundation
         </motion.p>
 
-        <div className="overflow-hidden">
-          <motion.h2
-            initial={{ y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.9, delay: 0.1, ease }}
-            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-3"
-          >
-            A compassionate brand for a foundation changing young lives.
-          </motion.h2>
-        </div>
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, delay: 0.1, ease }}
+          className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-3"
+        >
+          A compassionate brand for a foundation changing young lives.
+        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}

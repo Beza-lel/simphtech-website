@@ -56,17 +56,15 @@ export function ServicesMotion() {
   return (
     <section className="bg-surface">
       <div className="mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-20 sm:pt-28 pb-16">
-        <div className="overflow-hidden">
-          <motion.h2
-            initial={{ y: "110%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.9, ease }}
-            className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-4"
-          >
-            Everything your brand needs to grow.
-          </motion.h2>
-        </div>
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, ease }}
+          className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-4"
+        >
+          Everything your brand needs to grow.
+        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}

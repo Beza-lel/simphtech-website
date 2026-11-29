@@ -20,16 +20,14 @@ export function RevealText({
   const Tag = motion.create(as);
 
   return (
-    <div className="overflow-hidden">
-      <Tag
-        initial={{ y: "110%" }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.9, delay, ease }}
-        className={className}
-      >
-        {children}
-      </Tag>
-    </div>
+    <Tag
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.9, delay, ease }}
+      className={className}
+    >
+      {children}
+    </Tag>
   );
 }
