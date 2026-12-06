@@ -19,7 +19,7 @@ export function HeroRotatingText() {
   }, []);
 
   return (
-    <span className="inline-block relative text-accent-text">
+    <span className="inline-block relative text-accent-text whitespace-nowrap">
       <AnimatePresence mode="wait">
         <motion.span
           key={words[index]}

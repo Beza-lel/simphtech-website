@@ -46,8 +46,8 @@ export function HeroSection() {
     <section ref={sectionRef} className="relative overflow-hidden">
       <AuroraBackground />
       <div className="relative z-10 mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-28 sm:pt-36 lg:pt-44">
-        <h1 className="text-[clamp(2.75rem,7vw,5rem)] font-bold tracking-[-0.025em] leading-[1.08] mb-4">
-          <LineReveal delay={0.1}>We build brands that</LineReveal>
+        <h1 className="text-[clamp(2rem,7vw,5rem)] font-bold tracking-[-0.025em] leading-[1.08] mb-4">
+          <LineReveal delay={0.1} className="whitespace-nowrap">We build brands that</LineReveal>
           <span className="block">
             <HeroRotatingText />
           </span>
@@ -69,7 +69,7 @@ export function HeroSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.8, delay: 0.7, ease }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6"
+          className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-4 mb-6"
         >
           <MagneticButton>
             <Link

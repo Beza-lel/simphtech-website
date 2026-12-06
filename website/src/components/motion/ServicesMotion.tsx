@@ -55,7 +55,7 @@ const services = [
 export function ServicesMotion() {
   return (
     <section className="bg-surface">
-      <div className="mx-auto max-w-[980px] px-4 sm:px-6 text-center pt-20 sm:pt-28 pb-16">
+      <div className="mx-auto max-w-[720px] px-4 sm:px-6 text-left pt-20 sm:pt-28 pb-16">
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -63,7 +63,9 @@ export function ServicesMotion() {
           transition={{ duration: 0.9, ease }}
           className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-4"
         >
-          Everything your brand needs to grow.
+          Everything your brand{" "}
+          <br className="hidden sm:inline" />
+          needs to grow.
         </motion.h2>
 
         <motion.p
@@ -71,12 +73,14 @@ export function ServicesMotion() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, delay: 0.15, ease }}
-          className="text-muted text-lg max-w-[600px] mx-auto mb-14"
+          className="text-muted text-lg max-w-[600px] mb-14"
         >
-          From the first brand workshop to your site going live, we handle it end to end.
+          From the first brand workshop to your site going live,{" "}
+          <br className="hidden sm:inline" />
+          we handle it end to end.
         </motion.p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 text-left max-w-[720px] mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 text-left">
           {services.map((s, i) => (
             <motion.div
               key={s.title}

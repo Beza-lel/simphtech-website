@@ -109,9 +109,13 @@ export default function ServicesPage() {
             Our Services
           </p>
           <h1 className="text-[clamp(2.25rem,6vw,4.25rem)] font-bold tracking-[-0.025em] leading-[1.08] mb-4">
-            Everything your brand
-            <br />
-            needs to grow.
+            Everything your{" "}
+            <br className="sm:hidden" />
+            brand
+            <br className="hidden sm:inline" />
+            {" "}needs to{" "}
+            <br className="sm:hidden" />
+            grow.
           </h1>
           <p className="text-lg sm:text-xl text-muted max-w-[600px] mx-auto mb-8">
             From the first brand workshop to your site going live, we handle it end to end. Here&apos;s what we bring.
@@ -164,7 +168,9 @@ export default function ServicesPage() {
             How we work
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.02em] leading-tight mb-14">
-            Simple process, serious results.
+            Simple process,
+            <br />
+            serious results.
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 text-left">
             {[
