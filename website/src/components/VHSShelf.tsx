@@ -479,7 +479,7 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
     function onPointerMove(e: PointerEvent) {
       if (!dragging) return;
       const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 5) dragMoved = true;
+      if (Math.abs(dx) > 15) dragMoved = true;
       T = clamp(dragT0 - dx / (ws + gap), 0, N - 1);
     }
 
@@ -499,7 +499,9 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
       const v = Number(tapeEl.dataset.v);
       const r = v - Math.round(s);
       if (Math.abs(r) < 0.5) {
-        routerRef.current?.push(`/work/${studies[v].slug}`);
+        const href = `/work/${studies[v].slug}`;
+        if (routerRef.current) routerRef.current.push(href);
+        else window.location.href = href;
       } else {
         T = clamp(v, 0, N - 1);
       }
@@ -519,10 +521,6 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
     el.addEventListener("click", onClick);
     window.addEventListener("keydown", onKey);
 
-    capCTA.addEventListener("click", (e) => {
-      e.preventDefault();
-      routerRef.current?.push(`/work/${studies[activeIdx].slug}`);
-    });
 
     function onResize() {
       measure();
