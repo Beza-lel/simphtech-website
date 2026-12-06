@@ -31,7 +31,7 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
   routerRef.current = useRouter();
 
   useEffect(() => {
-    const el = containerRef.current;
+    const el = containerRef.current!;
     if (!el) return;
 
     const N = studies.length;
