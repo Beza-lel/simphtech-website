@@ -23,6 +23,17 @@ const MOCKUP_IMAGES: Record<string, string> = {
   "goldenmuv-leadership-academy": "/images/projects/goldenmuv-mockup.webp",
 };
 
+const BRAND_COLORS: Record<string, string> = {
+  "aristeia-properties": "#2D6A4F",
+  "urabus-renewable-energies": "#0F4C81",
+  "arcaza-group": "#1B6B3A",
+  "mykrogrid-solutions": "#1A5276",
+  "enived-air": "#1A237E",
+  "bristeg-co": "#4A148C",
+  "illmi-childrens-foundation": "#D84315",
+  "goldenmuv-leadership-academy": "#B8860B",
+};
+
 const FONT = "var(--font-work-sans), system-ui, sans-serif";
 
 export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
@@ -137,12 +148,12 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
         transition: "box-shadow 0.4s",
       });
 
+      const brandColor = BRAND_COLORS[study.slug] || "#222";
       const spineOverlay = document.createElement("div");
       Object.assign(spineOverlay.style, {
-        position: "absolute", inset: "0",
+        position: "absolute", inset: "-1px",
         display: "flex", alignItems: "center", justifyContent: "center",
-        background: "rgba(17,17,17,0.72)",
-        backdropFilter: "blur(2px)",
+        background: brandColor,
         transition: "opacity 0.3s",
       });
       const spineLabel = document.createElement("span");
@@ -158,7 +169,7 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
 
       const coverContent = document.createElement("div");
       Object.assign(coverContent.style, {
-        position: "absolute", inset: "0",
+        position: "absolute", inset: "-1px",
         background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 35%, transparent 100%)",
         display: "flex", flexDirection: "column", justifyContent: "flex-end",
         padding: "16px", pointerEvents: "none", opacity: "0",
@@ -183,8 +194,8 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
 
       const shade = document.createElement("div");
       Object.assign(shade.style, {
-        position: "absolute", inset: "0", background: "#000",
-        pointerEvents: "none", borderRadius: "5px",
+        position: "absolute", inset: "-1px", background: "#000",
+        pointerEvents: "none",
       });
       card.appendChild(shade);
 
@@ -283,7 +294,7 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
         btn.style.background = "none";
       });
       btn.addEventListener("click", () => {
-        if (!btn.disabled) T = clamp(Math.round(T) + dir, 0, N - 1);
+        if (!btn.disabled) { resetIdle(); T = clamp(Math.round(T) + dir, 0, N - 1); }
       });
       el.appendChild(btn);
       return btn;
@@ -320,7 +331,7 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
         border: "1px solid rgba(0,233,233,0.3)", background: "transparent",
         cursor: "pointer", padding: "0", transition: "all 0.3s",
       });
-      dot.addEventListener("click", () => { T = i; });
+      dot.addEventListener("click", () => { resetIdle(); T = i; });
       dotsEl.appendChild(dot);
     }
     caption.appendChild(dotsEl);
@@ -364,6 +375,32 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
     let dragging = false, dragStartX = 0, dragT0 = 0, dragMoved = false;
     let clickTarget: EventTarget | null = null;
     let wheelTimer = 0;
+
+    // --- Auto-advance (timers started after observer) ---
+    const AUTO_INTERVAL = 4000;
+    const IDLE_DELAY = 5000;
+    let autoTimer = 0;
+    let idleTimer = 0;
+    let autoActive = true;
+
+    function resetIdle() {
+      autoActive = false;
+      clearTimeout(autoTimer);
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => { autoActive = true; startAuto(); }, IDLE_DELAY);
+    }
+
+    function startAuto() {
+      clearTimeout(autoTimer);
+      if (!autoActive || !shelfInView) return;
+      autoTimer = window.setTimeout(() => {
+        if (!autoActive || !shelfInView || dragging) { return; }
+        const next = Math.round(T) + 1;
+        T = next >= N ? 0 : next;
+        updateArrows();
+        startAuto();
+      }, AUTO_INTERVAL);
+    }
 
     setCaption(studies[0]);
     updateDots(0);
@@ -444,13 +481,19 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
     // Track if the shelf section is in full view
     let shelfInView = true;
     const observer = new IntersectionObserver(
-      ([entry]) => { shelfInView = entry.intersectionRatio > 0.9; },
+      ([entry]) => {
+        shelfInView = entry.intersectionRatio > 0.9;
+        if (shelfInView && autoActive) startAuto();
+        else if (!shelfInView) clearTimeout(autoTimer);
+      },
       { threshold: [0, 0.5, 0.9, 1] },
     );
     observer.observe(el);
+    startAuto();
 
     function onWheel(e: WheelEvent) {
       if (!shelfInView) return;
+      resetIdle();
 
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const roundT = Math.round(T);
@@ -469,6 +512,7 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
 
     function onPointerDown(e: PointerEvent) {
       if ((e.target as HTMLElement).closest("button, a")) return;
+      resetIdle();
       dragging = true;
       dragStartX = e.clientX;
       dragT0 = T;
@@ -509,6 +553,7 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
 
     function onKey(e: KeyboardEvent) {
       if (!shelfInView) return;
+      resetIdle();
       if (e.key === "ArrowLeft") { e.preventDefault(); T = clamp(Math.round(T) - 1, 0, N - 1); updateArrows(); }
       else if (e.key === "ArrowRight") { e.preventDefault(); T = clamp(Math.round(T) + 1, 0, N - 1); updateArrows(); }
       else if (e.key === "Enter") { routerRef.current?.push(`/work/${studies[activeIdx].slug}`); }
@@ -538,6 +583,8 @@ export function VHSShelf({ studies }: { studies: CaseStudy[] }) {
 
     return () => {
       running = false;
+      clearTimeout(autoTimer);
+      clearTimeout(idleTimer);
       observer.disconnect();
       el.innerHTML = "";
       el.removeEventListener("wheel", onWheel);
