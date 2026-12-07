@@ -4,11 +4,17 @@ import { Section } from "@/components/Section";
 import { MagneticButton } from "@/components/MagneticButton";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ScrollVelocity } from "@/components/ScrollVelocity";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "Brand strategy, visual identity, website design, digital solutions, and practical training from Simph Tech.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Our Services | Simph Tech",
+    description: "Brand strategy, visual identity, website design, UI/UX, and digital solutions for ambitious brands.",
+  },
 };
 
 const services = [
@@ -99,9 +105,72 @@ const services = [
   },
 ];
 
+const serviceSchemas = services.map((s) => ({
+  "@type": "Service",
+  name: s.title,
+  description: s.description,
+  provider: {
+    "@type": "Organization",
+    name: "Simph Tech",
+    url: "https://simphtech.com",
+  },
+}));
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What services does Simph Tech offer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Simph Tech offers brand and visual identity design, website design and development, technology and digital solutions, product and digital experience design (UI/UX), creative content and marketing design, and business and technology training.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How long does a brand identity project take?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Timelines vary by scope, but most brand identity projects take 3 to 8 weeks from discovery through to final delivery. Projects that include a website are typically completed within 4 to 8 weeks.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does Simph Tech build websites as well as brand identities?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Simph Tech handles both brand identity and web design/development end to end, from the first brand workshop to the site going live. This includes responsive corporate websites, landing pages, portfolios, and e-commerce builds.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Where is Simph Tech based?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Simph Tech is based in Nigeria and works with clients across Africa and beyond.",
+      },
+    },
+  ],
+};
+
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Simph Tech Services",
+          itemListElement: serviceSchemas.map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: s,
+          })),
+        }}
+      />
+      <JsonLd data={faqJsonLd} />
       {/* ─── Hero ─── */}
       <section className="pt-28 sm:pt-36 lg:pt-44 pb-16 sm:pb-20">
         <div className="mx-auto max-w-[980px] px-4 sm:px-6 text-center">

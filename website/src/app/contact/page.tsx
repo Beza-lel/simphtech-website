@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Simph Tech. Book a call, send us an email, or fill in a quick form.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Us | Simph Tech",
+    description: "Get in touch with Simph Tech. Book a call, send us an email, or fill in a quick form.",
+  },
 };
 
 const contactMethods = [

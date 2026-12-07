@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { caseStudies } from "@/lib/case-studies";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 import { ClientLogos } from "@/components/ClientLogos";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { Section } from "@/components/Section";
@@ -30,6 +36,22 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "Simph Tech",
+          url: "https://simphtech.com",
+          description: "Creative agency specialising in brand identity, web design, and digital solutions for ambitious brands across Africa.",
+          image: "https://simphtech.com/og-image.jpg",
+          telephone: "+234-902-659-3939",
+          email: "info@simphtech.com",
+          address: { "@type": "PostalAddress", addressCountry: "NG" },
+          areaServed: { "@type": "Place", name: "Africa" },
+          serviceType: ["Brand Identity", "Web Design", "Web Development", "UI/UX Design", "Creative Direction", "Digital Solutions"],
+          priceRange: "$$",
+        }}
+      />
       {/* ─── Hero ─── */}
       <HeroSection />
 

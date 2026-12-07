@@ -10,6 +10,7 @@ import { CaseStudyHero } from "@/components/motion/CaseStudyHero";
 import { ScaleReveal } from "@/components/motion/ScaleReveal";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { GalleryReveal } from "@/components/motion/GalleryReveal";
+import { JsonLd } from "@/components/JsonLd";
 
 const coverImages: Record<string, string> = {
   "aristeia-properties": "/images/projects/aristeia-mockup.jpg",
@@ -37,10 +38,13 @@ export async function generateMetadata({
   return {
     title: `${study.client} - ${study.headline}`,
     description: study.subheading,
+    alternates: { canonical: `/work/${slug}` },
+    keywords: [...study.tags, study.industry, study.client, "case study", "Simph Tech"],
     openGraph: {
       title: `${study.client} - ${study.headline}`,
       description: study.subheading,
-      images: [{ url: study.coverImage, width: 1200, height: 630 }],
+      type: "article",
+      images: [{ url: study.coverImage, width: 1200, height: 630, alt: `${study.client} case study` }],
     },
   };
 }
@@ -60,8 +64,40 @@ export default async function CaseStudyPage({
     ? caseStudies.find((cs) => cs.slug === study.nextSlug)
     : null;
 
+  const caseStudyJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: `${study.client} - ${study.headline}`,
+    description: study.subheading,
+    url: `https://simphtech.com/work/${study.slug}`,
+    image: `https://simphtech.com${study.coverImage}`,
+    datePublished: `${study.year}-01-01`,
+    creator: {
+      "@type": "Organization",
+      name: "Simph Tech",
+      url: "https://simphtech.com",
+    },
+    about: {
+      "@type": "Organization",
+      name: study.client,
+    },
+    keywords: study.tags.join(", "),
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://simphtech.com" },
+      { "@type": "ListItem", position: 2, name: "Work", item: "https://simphtech.com/work" },
+      { "@type": "ListItem", position: 3, name: study.client, item: `https://simphtech.com/work/${study.slug}` },
+    ],
+  };
+
   return (
     <article>
+      <JsonLd data={caseStudyJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Hero */}
       <CaseStudyHero
         client={study.client}
