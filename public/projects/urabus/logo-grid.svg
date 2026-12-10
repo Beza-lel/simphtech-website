@@ -1,0 +1,186 @@
+<svg
+  fill="none"
+  height="402"
+  viewBox="0 0 403 402"
+  width="403"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <rect fill="#1E1E1E" height="402" width="403" />
+  <g id="Redesign/Revamp - Dark Mode">
+    <path
+      d="M-1069 -11189C-1069 -11190.1 -1068.1 -11191 -1067 -11191H16076C16077.1 -11191 16078 -11190.1 16078 -11189V2514C16078 2515.1 16077.1 2516 16076 2516H-1067C-1068.1 2516 -1069 2515.1 -1069 2514V-11189Z"
+      fill="#444444"
+    />
+    <path
+      d="M-1067 -11191V-11190H16076V-11191V-11192H-1067V-11191ZM16078 -11189H16077V2514H16078H16079V-11189H16078ZM16076 2516V2515H-1067V2516V2517H16076V2516ZM-1069 2514H-1068V-11189H-1069H-1070V2514H-1069ZM-1067 2516V2515C-1067.55 2515 -1068 2514.55 -1068 2514H-1069H-1070C-1070 2515.66 -1068.66 2517 -1067 2517V2516ZM16078 2514H16077C16077 2514.55 16076.6 2515 16076 2515V2516V2517C16077.7 2517 16079 2515.66 16079 2514H16078ZM16076 -11191V-11190C16076.6 -11190 16077 -11189.6 16077 -11189H16078H16079C16079 -11190.7 16077.7 -11192 16076 -11192V-11191ZM-1067 -11191V-11192C-1068.66 -11192 -1070 -11190.7 -1070 -11189H-1069H-1068C-1068 -11189.6 -1067.55 -11190 -1067 -11190V-11191Z"
+      fill="white"
+      fill-opacity="0.1"
+    />
+    <g id="Simph Tech - Project Overlay Urabus Modal">
+      <rect
+        fill="#111111"
+        height="785"
+        transform="translate(-518 -2282)"
+        width="1440"
+      />
+      <g id="Frame 335">
+        <g id="Frame 336">
+          <g id="Frame 308">
+            <g id="Frame 316">
+              <g clip-path="url(#clip0_0_1)">
+                <rect
+                  fill="url(#paint0_linear_0_1)"
+                  height="900"
+                  rx="15"
+                  width="1380"
+                  x="-488"
+                  y="-249"
+                />
+                <g id="Group 217">
+                  <g id="Group 165">
+                    <line
+                      id="Line 1"
+                      stroke="#707070"
+                      x1="403"
+                      y1="281.5"
+                      y2="281.5"
+                    />
+                    <line
+                      id="Line 8"
+                      stroke="#707070"
+                      x1="403"
+                      y1="176.5"
+                      y2="176.5"
+                    />
+                    <line
+                      id="Line 7"
+                      stroke="#707070"
+                      x1="403"
+                      y1="255.5"
+                      y2="255.5"
+                    />
+                    <line
+                      id="Line 9"
+                      stroke="#707070"
+                      x1="403"
+                      y1="150.5"
+                      y2="150.5"
+                    />
+                    <line
+                      id="Line 5"
+                      stroke="#707070"
+                      x1="332.318"
+                      x2="332.318"
+                      y1="402"
+                      y2="-2.18557e-08"
+                    />
+                    <line
+                      id="Line 10"
+                      stroke="#707070"
+                      x1="214.318"
+                      x2="214.318"
+                      y1="402"
+                      y2="-2.18557e-08"
+                    />
+                    <line
+                      id="Line 12"
+                      stroke="#707070"
+                      stroke-dasharray="2 2"
+                      stroke-opacity="0.63"
+                      stroke-width="1.5"
+                      x1="96.0684"
+                      x2="96.0684"
+                      y1="402"
+                      y2="-3.27835e-08"
+                    />
+                    <line
+                      id="Line 11"
+                      stroke="#707070"
+                      x1="188.318"
+                      x2="188.318"
+                      y1="402"
+                      y2="-2.18557e-08"
+                    />
+                    <line
+                      id="Line 13"
+                      stroke="#707070"
+                      x1="70.3184"
+                      x2="70.3184"
+                      y1="402"
+                      y2="-2.18557e-08"
+                    />
+                    <line
+                      id="Line 15"
+                      stroke="#707070"
+                      stroke-dasharray="2 2"
+                      stroke-opacity="0.63"
+                      stroke-width="1.5"
+                      x1="306.068"
+                      x2="306.068"
+                      y1="402"
+                      y2="-3.27835e-08"
+                    />
+                    <g id="Group">
+                      <path
+                        d="M188.59 71H70.8184V149.582H188.59V71Z"
+                        fill="#C9DED4"
+                        fill-opacity="0.5"
+                        id="Vector"
+                      />
+                      <path
+                        d="M188.59 176.072V254.655H73.9138C71.9572 244.638 70.9352 233.921 70.8475 222.474C70.8183 221.832 70.8184 221.189 70.8184 220.518V176.072H188.59Z"
+                        fill="#C9DED4"
+                        fill-opacity="0.5"
+                        id="Vector_2"
+                      />
+                      <path
+                        d="M188.59 281.168V349.88C136.085 346.493 98.9987 322.606 81.7695 281.168H188.59Z"
+                        fill="#C9DED4"
+                        fill-opacity="0.5"
+                        id="Vector_3"
+                      />
+                      <path
+                        d="M321.868 281.168C304.668 322.606 267.611 346.493 215.105 349.88V281.168H321.868Z"
+                        fill="#C9DED4"
+                        fill-opacity="0.5"
+                        id="Vector_4"
+                      />
+                      <path
+                        d="M332.819 71H215.105V149.582H332.819V71Z"
+                        fill="#C9DED4"
+                        fill-opacity="0.5"
+                        id="Vector_5"
+                      />
+                      <path
+                        d="M332.819 176.072V220.518C332.819 232.695 331.767 244.113 329.723 254.655H215.105V176.072H332.819Z"
+                        fill="#C9DED4"
+                        fill-opacity="0.5"
+                        id="Vector_6"
+                      />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <defs>
+    <linearGradient
+      gradientUnits="userSpaceOnUse"
+      id="paint0_linear_0_1"
+      x1="202"
+      x2="414"
+      y1="-52.5"
+      y2="1185.5"
+    >
+      <stop stop-color="#089554" />
+      <stop offset="1" stop-color="#BFC200" />
+    </linearGradient>
+    <clipPath id="clip0_0_1">
+      <rect fill="white" height="900" rx="15" width="1380" x="-488" y="-249" />
+    </clipPath>
+  </defs>
+</svg>

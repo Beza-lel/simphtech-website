@@ -1,0 +1,41 @@
+<svg
+  fill="none"
+  height="66"
+  viewBox="0 0 66 66"
+  width="66"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M64 33C64 15.8792 50.1208 2 33 2C15.8792 2 2 15.8792 2 33C2 50.1208 15.8792 64 33 64V66C14.7746 66 0 51.2254 0 33C0 14.7746 14.7746 0 33 0C51.2254 0 66 14.7746 66 33C66 51.2254 51.2254 66 33 66V64C50.1208 64 64 50.1208 64 33Z"
+    fill="#F1F1F1"
+    id="Ellipse 280 (Stroke)"
+  />
+  <g transform="translate(18 16.3333)">
+    <g id="Group">
+      <path
+        d="M11 33.5V16C11 14.6739 11.5268 13.4021 12.4645 12.4645C13.4021 11.5268 14.6739 11 16 11C17.3261 11 18.5979 11.5268 19.5355 12.4645C20.4732 13.4021 21 14.6739 21 16V33.5"
+        id="Vector"
+        stroke="#F1F1F1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+      />
+      <path
+        d="M6 31V16C6 10.4775 10.4775 6 16 6C21.5225 6 26 10.4775 26 16V31"
+        id="Vector_2"
+        stroke="#F1F1F1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+      />
+      <path
+        d="M1 26.8333V16C1 7.71583 7.71583 1 16 1C24.2842 1 31 7.71583 31 16V26.8333M16 34.3333V23.5M16 18.1875V15.8958"
+        id="Vector_3"
+        stroke="#F1F1F1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+      />
+    </g>
+  </g>
+</svg>

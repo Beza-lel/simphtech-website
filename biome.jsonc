@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  // Ultracite 7.10 serves every preset under `ultracite/biome/*`; the bare
+  // `ultracite/core` style paths it used to also export no longer resolve.
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
+  ],
+  "files": {
+    // `public/` holds exported artwork, not source. Linting it only produced
+    // `noSvgWithoutTitle` on every brand asset, where the accessible name comes
+    // from the `alt` on the component rendering the file, not from the file.
+    "includes": ["!public"]
+  }
+}

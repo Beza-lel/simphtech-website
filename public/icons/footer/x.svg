@@ -1,0 +1,18 @@
+<svg
+  fill="none"
+  height="100%"
+  overflow="visible"
+  preserveAspectRatio="none"
+  style="display: block;"
+  viewBox="0 0 18 16.5"
+  width="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g id="Group">
+    <path
+      d="M14.175 0H16.9354L10.9054 6.98857L18 16.5H12.4457L8.09229 10.7325L3.11657 16.5H0.353571L6.80271 9.02246L0 0.00130042H5.69571L9.62486 5.27199L14.175 0ZM13.2043 14.825H14.7343L4.86 1.58784H3.21943L13.2043 14.825Z"
+      fill="var(--fill-0, white)"
+      id="Vector"
+    />
+  </g>
+</svg>
