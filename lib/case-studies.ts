@@ -738,6 +738,12 @@ export const caseStudies: CaseStudy[] = [
       { label: "Social media", value: "Growth" },
       { label: "Partnerships", value: "New" },
     ],
+    brandVideos: [
+      {
+        alt: "Illmi brand identity montage",
+        src: `${MEDIA_URL}/videos/case-studies/illmi/brand-montage.mp4`,
+      },
+    ],
     nextSlug: "goldenmuv-leadership-academy",
     results:
       "The rebrand caused a total brand turnaround with positive engagements across all channels. Illmi gained new social media followings, secured good collaborations and partnerships, and achieved a significantly better brand outlook. The new identity gave them the credibility and presence they needed to grow their impact.",
