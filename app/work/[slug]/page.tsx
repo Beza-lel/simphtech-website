@@ -9,6 +9,7 @@ import { CaseStudyHero } from "@/components/motion/case-study-hero";
 import { FadeIn } from "@/components/motion/fade-in";
 import { GalleryReveal } from "@/components/motion/gallery-reveal";
 import { ScaleReveal } from "@/components/motion/scale-reveal";
+import { VideoExpand } from "@/components/motion/video-expand";
 import { Section } from "@/components/section";
 import { caseStudies, getAllSlugs, getCaseStudy } from "@/lib/case-studies";
 
@@ -113,60 +114,37 @@ export default async function CaseStudyPage({
       />
 
       {/* Logo reveal / Brand video */}
-      <section className="mx-auto mb-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <ScaleReveal>
-          {[
-            "aristeia-properties",
-            "mykrogrid-solutions",
-            "enived-air",
-          ].includes(study.slug) ? (
-            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-border bg-surface">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-accent/10">
-                    <svg
-                      aria-hidden="true"
-                      fill="none"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      width="24"
-                    >
-                      <path
-                        className="text-accent"
-                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.14-6.86a1 1 0 0 0 0-1.72L9.5 4.28a1 1 0 0 0-1.5.86Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                  <p className="text-muted-fg text-sm">Brand ad video</p>
-                </div>
+      <section className="mb-16 overflow-hidden">
+        <VideoExpand>
+          <div className="absolute inset-0 flex items-center justify-center border border-border">
+            <div className="text-center">
+              <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-accent/10">
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    className="text-accent"
+                    d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.14-6.86a1 1 0 0 0 0-1.72L9.5 4.28a1 1 0 0 0-1.5.86Z"
+                    fill="currentColor"
+                  />
+                </svg>
               </div>
+              <p className="text-muted-fg text-sm">
+                {[
+                  "aristeia-properties",
+                  "mykrogrid-solutions",
+                  "enived-air",
+                ].includes(study.slug)
+                  ? "Brand ad video"
+                  : "Logo reveal"}
+              </p>
             </div>
-          ) : (
-            <div className="relative mx-auto flex aspect-video max-w-4xl items-center justify-center overflow-hidden rounded-xl border border-border bg-surface">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10">
-                    <svg
-                      aria-hidden="true"
-                      fill="none"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      width="20"
-                    >
-                      <path
-                        className="text-accent"
-                        d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.14-6.86a1 1 0 0 0 0-1.72L9.5 4.28a1 1 0 0 0-1.5.86Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                  <p className="text-muted-fg text-sm">Logo reveal</p>
-                </div>
-              </div>
-            </div>
-          )}
-        </ScaleReveal>
+          </div>
+        </VideoExpand>
       </section>
 
       {/* Cover image */}
@@ -340,60 +318,17 @@ export default async function CaseStudyPage({
         </Section>
       ) : null}
 
-      {/* Brand videos — inline players or placeholder */}
-      {study.brandVideos ? (
-        <section className="mb-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <FadeIn>
-              {study.brandVideos.length > 0 ? (
-                <div
-                  className={`grid gap-4 ${study.brandVideos.length === 1 ? "mx-auto max-w-4xl grid-cols-1" : "grid-cols-1 md:grid-cols-2"}`}
-                >
-                  {study.brandVideos.map((video) => (
-                    <div
-                      className="aspect-video overflow-hidden rounded-xl bg-surface"
-                      key={video.src}
-                    >
-                      <video
-                        autoPlay
-                        className="h-full w-full object-cover"
-                        loop
-                        muted
-                        playsInline
-                        src={video.src}
-                        style={
-                          video.zoom
-                            ? { transform: `scale(${video.zoom})` }
-                            : undefined
-                        }
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="mx-auto flex aspect-video max-w-4xl items-center justify-center rounded-xl border border-border bg-surface">
-                  <div className="text-center">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-accent/10">
-                      <svg
-                        aria-hidden="true"
-                        fill="none"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        width="20"
-                      >
-                        <path
-                          className="text-accent"
-                          d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.14-6.86a1 1 0 0 0 0-1.72L9.5 4.28a1 1 0 0 0-1.5.86Z"
-                          fill="currentColor"
-                        />
-                      </svg>
-                    </div>
-                    <p className="text-muted-fg text-sm">Brand video</p>
-                  </div>
-                </div>
-              )}
-            </FadeIn>
-          </div>
+      {/* Brand videos — full-width expanding players */}
+      {study.brandVideos && study.brandVideos.length > 0 ? (
+        <section className="mb-16 overflow-hidden">
+          {study.brandVideos.map((video) => (
+            <VideoExpand
+              key={video.src}
+              alt={video.alt}
+              src={video.src}
+              zoom={video.zoom}
+            />
+          ))}
         </section>
       ) : null}
 
